@@ -56,7 +56,9 @@ export function generateChartData(
   doses: Dose[],
   eliminationHalfLifeHours: number,
   simulationDays: number = 5,
-  timeStepHours: number = 0.5
+  timeStepHours: number = 0.5,
+  datasetLabel: string = 'Dexamfetamine Plasma Concentration',
+  datasetColor: string = 'rgb(75, 192, 192)'
 ) {
   if (doses.length === 0) {
     return { labels: [], datasets: [] };
@@ -91,10 +93,10 @@ export function generateChartData(
     labels,
     datasets: [
       {
-        label: 'Dexamfetamine Plasma Concentration',
+        label: datasetLabel,
         data,
         fill: false,
-        borderColor: 'rgb(75, 192, 192)',
+        borderColor: datasetColor,
         tension: 0.4,
         pointRadius: 0,
       },
